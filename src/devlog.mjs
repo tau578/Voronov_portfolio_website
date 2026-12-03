@@ -23,10 +23,10 @@ export const current = {
   ],
   tags: ['Unreal Engine 5', 'C++', 'Systems Design', 'Narrative Design', 'Level Design'],
   teaser: {
-    src: 'tniw-teaser.mp4', poster: 'tniw-teaser-poster.jpg', width: 1280, height: 720,
-    label: ['Three Nights in Whitechapel teaser', 'Тизер Three Nights in Whitechapel'],
-    caption: ['Teaser', 'Тизер'],
-    credit: ['Music: “Antigone” by Justin Allan Arnold, CC BY 4.0', 'Музыка: «Antigone», Justin Allan Arnold, CC BY 4.0']
+    src: 'tniw-trailer.mp4', poster: 'tniw-trailer-poster.jpg', width: 1280, height: 720,
+    label: ['Three Nights in Whitechapel trailer', 'Трейлер Three Nights in Whitechapel'],
+    caption: ['Trailer · 18+', 'Трейлер · 18+'],
+    credit: ['Music: “Hour of the Witch” by Scott Buckley, CC BY 4.0', 'Музыка: «Hour of the Witch», Scott Buckley, CC BY 4.0']
   },
   // Screenshots: the first one is shown large, the rest as thumbnails below it.
   // `src` is one file for both languages, or [en, ru] when the shot has in-game text.
@@ -52,18 +52,27 @@ export const current = {
   ],
   // status: done | now | next
   stages: [
-    {status: 'done', name: ['S1 · Foundation', 'S1 · Основа'], note: ['2–8 Nov', '2–8 нояб.']},
-    {status: 'done', name: ['S2 · Prototype 1', 'S2 · Прототип 1'], note: ['night 1 playable', 'ночь 1 играбельна']},
     {status: 'done', name: ['S3 · Prototype 2', 'S3 · Прототип 2'], note: ['shown 23 Nov', 'показ 23.11']},
-    {status: 'now', name: ['S4 · Feature cut', 'S4 · Срез фич'], note: ['23–29 Nov', '23–29 нояб.']},
-    {status: 'next', name: ['Polish', 'Полировка'], note: ['text, sound, light', 'тексты, звук, свет']},
+    {status: 'done', name: ['S4 · Feature cut', 'S4 · Срез фич'], note: ['trailer, build 1 Dec', 'трейлер, билд 01.12']},
+    {status: 'now', name: ['S5 · Night 2', 'S5 · Ночь 2'], note: ['30 Nov – 6 Dec', '30.11–6.12']},
+    {status: 'next', name: ['S6 · Night 3', 'S6 · Ночь 3'], note: ['7–13 Dec', '7–13.12']},
+    {status: 'next', name: ['Polish', 'Полировка'], note: ['visuals, sound, tests', 'визуал, звук, тесты']},
     {status: 'next', name: ['Submission', 'Сдача'], note: ['28 Dec', '28.12']}
   ],
-  currentStage: ['sprint 4 · feature cut', 'спринт 4 · срез фич']
+  currentStage: ['sprint 5 · night 2', 'спринт 5 · ночь 2']
 };
 
 // kind: level | design | playtest | milestone
 export const entries = [
+  {date: '2026-12-03', kind: 'level', text: ['Most of the cast now have their own 3D models: Magpie, the landlady, the butcher, the doctor, the washerwomen. New places too: the yard square and the dosshouse’s upper floors.', 'У большинства персонажей теперь свои 3D-модели: Мегпай, хозяйка, мясник, доктор, прачки. И новые места: площадь у двора и верхние этажи ночлежки.']},
+  {date: '2026-12-03', kind: 'design', text: ['Every check now throws physical dice right in the scene: they fall, bounce and knock into each other.', 'Каждая проверка теперь бросает настоящие кости прямо в сцене: они падают, подпрыгивают и стукаются друг о друга.']},
+  {date: '2026-12-01', kind: 'milestone', text: ['The trailer is done and built into the game: it plays in the main menu after three idle minutes. New playtest build with an 18+ card before New Game.', 'Трейлер готов и встроен в игру: он запускается в главном меню после трёх минут без ввода. Новый билд для плейтеста с карточкой 18+ перед «Новой игрой».']},
+  {date: '2026-12-01', kind: 'playtest', text: ['Playtest 01.12: fixed missed clicks and a softlock; the prologue got a washerwoman, a night sky and a lived-in alley.', 'Плейтест 01.12: починены пропадающие клики и тупик в прохождении; в прологе появились прачка, ночное небо и обжитой переулок.']},
+  {date: '2026-11-30', kind: 'level', text: ['The yard seen from Magpie’s window is dressed and lit. The constables got their own figure and a proper police lantern.', 'Двор, который Мегпай видит из окна, обставлен и освещён. У констеблей появилась своя фигура и настоящий полицейский фонарь.']},
+  {date: '2026-11-29', kind: 'level', text: ['The hero and his partner are modelled and rigged; extra half bones keep coat sleeves round in motion.', 'Герой и напарник смоделированы и заригованы; дополнительные полукости держат рукава пальто круглыми в движении.']},
+  {date: '2026-11-29', kind: 'level', text: ['Laundry and yard houses modelled in Blender after research into Victorian laundries; setts sink into the earth where the pavement is broken.', 'Прачечная и дома у двора смоделированы в Blender по разбору викторианских прачечных; брусчатка уходит в землю там, где мостовая разбита.']},
+  {date: '2026-11-28', kind: 'design', text: ['Tuning in to voices behind a wall is now drawn in smoke: two waves you bring together.', 'Настройка на голоса за стеной теперь нарисована дымом: две волны, которые нужно свести.']},
+  {date: '2026-11-27', kind: 'design', text: ['Silhouettes behind walls and listening at a door left ajar; a quiet star marks checks you have not tried yet.', 'Силуэты за стенами и подслушивание у приоткрытой двери; тихая звёздочка отмечает проверки, которые вы ещё не пробовали.']},
   {date: '2026-11-26', kind: 'level', text: ['Paved and lit the district: single setts, a ringed plaza, puddles, gas lamps and weather. The stockyard gate now swings open.', 'Район замощён и освещён: брусчатка, круглая площадь, лужи, газовые фонари и погода. Ворота скотного двора теперь открываются.']},
   {date: '2026-11-25', kind: 'design', text: ['Newspaper-style menus: settings and sound open as newspaper windows, and the pause menu is a pile of clippings.', 'Меню в газетном стиле: настройки и звук открываются газетными окнами, а пауза — стопка вырезок.']},
   {date: '2026-11-25', kind: 'design', text: ['The first reconstruction now teaches itself: walk the yard, and the partner writes down the first link.', 'Первая реконструкция теперь обучает сама: пройдитесь по двору — и напарник запишет первое звено.']},
