@@ -57,16 +57,21 @@ export const current = {
   stages: [
     {status: 'done', name: ['S3 · Prototype 2', 'S3 · Прототип 2'], note: ['shown 23 Nov', 'показ 23.11']},
     {status: 'done', name: ['S4 · Feature cut', 'S4 · Срез фич'], note: ['trailer, build 1 Dec', 'трейлер, билд 01.12']},
-    {status: 'now', name: ['S5 · Night 2', 'S5 · Ночь 2'], note: ['30 Nov – 6 Dec', '30.11–6.12']},
-    {status: 'next', name: ['S6 · Night 3', 'S6 · Ночь 3'], note: ['7–13 Dec', '7–13.12']},
+    {status: 'done', name: ['S5 · Night 2', 'S5 · Ночь 2'], note: ['playtest 5 Dec', 'плейтест 05.12']},
+    {status: 'now', name: ['S6 · Night 3', 'S6 · Ночь 3'], note: ['7–13 Dec', '7–13.12']},
     {status: 'next', name: ['Polish', 'Полировка'], note: ['visuals, sound, tests', 'визуал, звук, тесты']},
     {status: 'next', name: ['Submission', 'Сдача'], note: ['28 Dec', '28.12']}
   ],
-  currentStage: ['sprint 5 · night 2', 'спринт 5 · ночь 2']
+  currentStage: ['sprint 6 · night 3', 'спринт 6 · ночь 3']
 };
 
 // kind: level | design | playtest | milestone
 export const entries = [
+  {date: '2026-12-06', kind: 'level', text: ['The laundry is weathered after photographs of real slums and repainted to a reference; its door now has a light.', 'Прачечную состарили по фотографиям настоящих трущоб и перекрасили по референсу; у двери появился свет.']},
+  {date: '2026-12-05', kind: 'milestone', text: ['Playtest 05.12: 52 minutes from the main menu to the third day. The second night plays through from start to end.', 'Плейтест 05.12: 52 минуты от главного меню до третьего дня. Вторая ночь проходится целиком.']},
+  {date: '2026-12-05', kind: 'design', text: ['A colour rule for evening and night: only the light is warm, the shadows stay cool; the night rim light comes from the moon and the nearest lamp.', 'Правило цвета для вечера и ночи: тёплый только свет, тени холодные; ночной контур — от луны и ближайшего фонаря.']},
+  {date: '2026-12-04', kind: 'design', text: ['Rain, fog and snow stay outdoors; an automated test checks that rooms have no weather.', 'Дождь, туман и снег остаются только на улице; автотест проверяет, что в комнатах погоды нет.']},
+  {date: '2026-12-03', kind: 'design', text: ['Characters breathe while idle, each out of step with the others, so a crowd never breathes in unison.', 'Персонажи дышат в простое, и у каждого своё дыхание, чтобы толпа не дышала в такт.']},
   {date: '2026-12-03', kind: 'level', text: ['Most of the cast now have their own 3D models: Magpie, the landlady, the butcher, the doctor, the washerwomen. New places too: the yard square and the dosshouse’s upper floors.', 'У большинства персонажей теперь свои 3D-модели: Мегпай, хозяйка, мясник, доктор, прачки. И новые места: площадь у двора и верхние этажи ночлежки.']},
   {date: '2026-12-03', kind: 'design', text: ['Every check now throws physical dice right in the scene: they fall, bounce and knock into each other.', 'Каждая проверка теперь бросает настоящие кости прямо в сцене: они падают, подпрыгивают и стукаются друг о друга.']},
   {date: '2026-12-01', kind: 'milestone', text: ['The trailer is done and built into the game: it plays in the main menu after three idle minutes. New playtest build with an 18+ card before New Game.', 'Трейлер готов и встроен в игру: он запускается в главном меню после трёх минут без ввода. Новый билд для плейтеста с карточкой 18+ перед «Новой игрой».']},
