@@ -16,28 +16,37 @@ document.querySelector('.language-toggle').addEventListener('click',()=>{
 });
 
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const videos=[...document.querySelectorAll('video[data-src]')];
+const videos=[...document.querySelectorAll('video')];
 function loadVideo(video){if(!video.getAttribute('src'))video.src=video.dataset.src;}
-function preview(video){if(motion.matches)return;loadVideo(video);video.play().catch(()=>{});}
-for(const video of videos){
- video.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')preview(video)});
- video.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')video.pause()});
- video.addEventListener('focus',()=>{loadVideo(video)});
- video.addEventListener('pointerdown',()=>loadVideo(video));
- video.addEventListener('blur',()=>video.pause());
- video.addEventListener('play',()=>videos.forEach(other=>{if(other!==video)other.pause()}));
+function start(video){loadVideo(video);video.play().catch(()=>{});}
+// Gameplay clips: hover plays them with a mouse; a click on the clip or its button starts and stops them.
+for(const clip of document.querySelectorAll('.clip')){
+ const video=clip.querySelector('video'),button=clip.querySelector('.clip-play');if(!video)continue;
+ const toggle=()=>video.paused?start(video):video.pause();
+ clip.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!motion.matches)start(video)});
+ clip.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')video.pause()});
+ video.addEventListener('click',toggle);button.addEventListener('click',toggle);
+ for(const type of ['play','pause'])video.addEventListener(type,()=>button.setAttribute('aria-pressed',!video.paused));
 }
+// Trailers: our play button until the first start, the browser's own controls after it.
+for(const trailer of document.querySelectorAll('.trailer')){
+ const video=trailer.querySelector('video'),button=trailer.querySelector('.trailer-play');
+ video.controls=false;button.hidden=false;
+ const begin=()=>{if(video.controls)return;video.controls=true;button.hidden=true;video.focus();start(video)};
+ button.addEventListener('click',begin);video.addEventListener('click',begin);
+}
+for(const video of videos)video.addEventListener('play',()=>videos.forEach(other=>{if(other!==video)other.pause()}));
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)e.target.pause()}));videos.forEach(v=>observer.observe(v));}
 motion.addEventListener('change',()=>{if(motion.matches)videos.forEach(v=>v.pause())});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)videos.forEach(v=>v.pause())});
 
-// Screenshot viewer: a compact popup with prev/next and a "bigger" toggle; a click outside the window closes it.
+// Screenshot viewer: a popup with prev/next and a "bigger" toggle; a click outside the window closes it.
 // The <a href> stays as the no-JS fallback.
 const shotLinks=()=>[...document.querySelectorAll('.dev-shot')].filter(a=>!a.lang||a.lang===root.lang);
 if(document.querySelector('.dev-shot')&&window.HTMLDialogElement){
  const tl=(en,ru)=>`<span lang="en">${en}</span><span lang="ru">${ru}</span>`;
  const box=document.createElement('dialog');box.className='shot-box';
- box.innerHTML=`<div class="shot-frame"><img alt=""><button class="shot-nav shot-prev" type="button" data-label-en="Previous screenshot" data-label-ru="Предыдущий скриншот">‹</button><button class="shot-nav shot-next" type="button" data-label-en="Next screenshot" data-label-ru="Следующий скриншот">›</button></div><div class="shot-bar"><p class="shot-caption"></p><span class="shot-count"></span><button class="shot-btn shot-zoom" type="button" aria-pressed="false">${tl('Bigger','Крупнее')}</button><button class="shot-btn shot-close" type="button" data-label-en="Close" data-label-ru="Закрыть">✕</button></div>`;
+ box.innerHTML=`<div class="shot-frame"><img alt=""><button class="shot-nav shot-prev" type="button" data-label-en="Previous screenshot" data-label-ru="Предыдущий скриншот">‹</button><button class="shot-nav shot-next" type="button" data-label-en="Next screenshot" data-label-ru="Следующий скриншот">›</button></div><div class="shot-bar"><p class="shot-caption"></p><span class="shot-count"></span><button class="shot-btn shot-zoom" type="button" aria-pressed="false">${tl('Bigger','Крупнее')}</button><button class="shot-btn shot-close" type="button">${tl('Close','Закрыть')}</button></div>`;
  document.body.append(box);
  const img=box.querySelector('img'),cap=box.querySelector('.shot-caption'),count=box.querySelector('.shot-count'),zoom=box.querySelector('.shot-zoom');
  let list=[],index=0;
