@@ -5,8 +5,8 @@ export const current = {
   title: 'Three Nights in Whitechapel',
   genre: ['Detective RPG · Whitechapel, 1888 · Unreal Engine 5', 'Детективная RPG · Уайтчепел, 1888 · Unreal Engine 5'],
   intro: [
-    'A detective RPG I am building solo, from design to C++ code. My focus is on systems that turn an investigation into player decisions:',
-    'Детективная RPG, которую я делаю один, от дизайна до кода на C++. Мой фокус — системы, которые превращают расследование в решения игрока:'
+    'A detective RPG I am building solo, from design to C++ code. My focus is on systems that turn an investigation into player decisions.',
+    'Детективная RPG, которую я делаю один, от дизайна до кода на C++. Мой фокус — системы, которые превращают расследование в решения игрока.'
   ],
   points: [
     [['Fact system:', 'the game remembers every find and every dialogue answer and changes the world from night to night.'],
@@ -23,7 +23,7 @@ export const current = {
   ],
   tags: ['Unreal Engine 5', 'C++', 'Systems Design', 'Narrative Design', 'Level Design'],
   teaser: {
-    src: 'tniw-trailer.mp4', poster: 'tniw-trailer-poster.jpg', width: 1280, height: 720,
+    src: 'tniw-trailer.mp4', poster: 'tniw-trailer-yard.jpg', width: 1280, height: 720,
     label: ['Three Nights in Whitechapel trailer', 'Трейлер Three Nights in Whitechapel'],
     caption: ['Trailer · 18+', 'Трейлер · 18+'],
     credit: ['Music: “Hour of the Witch” by Scott Buckley, CC BY 4.0', 'Музыка: «Hour of the Witch», Scott Buckley, CC BY 4.0']

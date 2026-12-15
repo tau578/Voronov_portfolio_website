@@ -23,9 +23,10 @@ Open http://127.0.0.1:4173. Re-run the build after editing source files.
 
 ## Design rules
 
-- The colour rule of Three Nights in Whitechapel applies to the site: only the light is warm, the shadows stay cool. Neutrals are cool, gas-lamp amber is the only accent.
-- The red pencil ring marks the open page in the navigation and the current milestone, nothing else.
-- Old Standard TT is for names and page titles, Inter for everything else, in weights 400 and 500. Both fonts are under the SIL Open Font License and come as Latin and Cyrillic files from Google Fonts.
+- Dark panels on a blue-black page. Teal is the accent of the site.
+- Gas-lamp amber belongs to Three Nights in Whitechapel only (the `.game` class), so the game in development stands apart.
+- Projects are cards: clip, what the game is, my contribution, team and tools, link to itch.io.
+- Inter is the only typeface, in weights 400 to 700. It is under the SIL Open Font License and comes as Latin and Cyrillic files from Google Fonts.
 
 ## GitHub Pages
 

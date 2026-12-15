@@ -1,6 +1,5 @@
 // Every text is an [English, Russian] pair.
-// group: 'lead' is the one big project on the home page, 'pair' are the two next to each other below it,
-//        'home' are the rows under "More projects"; everything else shows only on the projects page.
+// group: any project with a group shows as a card on the home page, in this order; the rest only on the projects page.
 // team: number of people, 1 means solo. did: optional, what else I worked on.
 export const projects = [
   {
