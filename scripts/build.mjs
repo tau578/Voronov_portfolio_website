@@ -7,7 +7,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const t=(en,ru)=>en===ru?esc(en):`<span lang="en">${esc(en)}</span><span lang="ru">${esc(ru)}</span>`;
 const labels=(en,ru)=>`aria-label="${esc(en)}" data-label-en="${esc(en)}" data-label-ru="${esc(ru)}"`;
 const email='sergei.voronov.workspace.1991@gmail.com';
-const cv={en:'https://drive.google.com/file/d/1Hyd0Bq7-K-N-PKi4pYX-pfpdj29cwKjO/view?usp=sharing',ru:'https://drive.google.com/file/d/1lfiEdCHl0LCKf37o1m2PY-wemMJuIbZG/view?usp=sharing'};
+const cv={en:'https://drive.google.com/file/d/1z0ZzWUUq4j3KIU97HE4HOl7lUvv0CBEV/view?usp=sharing',ru:'https://drive.google.com/file/d/1syTzQxrnSgEMJ3fre0avdNpCpy3VRBh6/view?usp=sharing'};
 const steam='https://store.steampowered.com/app/2058730/The_Darkest_Files/';
 const newTab='target="_blank" rel="noopener noreferrer"';
 
