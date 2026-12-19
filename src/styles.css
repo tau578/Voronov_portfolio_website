@@ -43,11 +43,13 @@ nav{display:flex;gap:8px;padding:16px 0}nav a[aria-current]{border-color:#4b646b
 .tags{display:flex;flex-wrap:wrap;gap:8px}.tags li{font-size:var(--s);line-height:20px;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--control);color:var(--soft)}
 
 /* first screen */
-.hero{padding:36px 40px}.hero h1{font-weight:800;letter-spacing:-.045em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:32px;align-items:center;padding:36px 40px}.hero h1{font-weight:800;letter-spacing:-.045em}
 .role{margin-top:14px;font-size:24px;line-height:1.2;font-weight:700;color:var(--teal)}
 .specialties{margin-top:12px;font-size:var(--s);line-height:20px;color:var(--soft)}
 .intro{margin-top:16px;max-width:600px}
 .hero .button{margin-top:20px;gap:6px}
+.level canvas{display:block;width:100%;height:auto;aspect-ratio:460/290;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.level canvas:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:8px}
 
 /* sections */
 .section{padding-top:56px;scroll-margin-top:-24px}.section>h2,.section-head{margin-bottom:16px}
@@ -114,7 +116,8 @@ footer{padding:24px 0 32px;color:var(--muted);font-size:var(--s);line-height:20p
 
 @media(max-width:1000px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .now-grid,.job,.contact{grid-template-columns:minmax(0,1fr)}
+ .now-grid,.job,.contact,.hero{grid-template-columns:minmax(0,1fr)}
+ .level{width:100%;max-width:460px;margin-inline:auto}
  .contact-links{max-width:none}
 }
 @media(max-width:640px){
