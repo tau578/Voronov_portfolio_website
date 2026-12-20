@@ -3,6 +3,17 @@
 // team: number of people, 1 means solo. did: optional, what else I worked on.
 export const projects = [
   {
+    group: 'lead', title: 'Fair Share', media: 'fair-share', url: 'https://sergeivoronov.itch.io/fair-share',
+    team: 1, tools: ['Unity 3D'],
+    summary: ['A short comedy puzzle: you run a cheese counter and divide everything by eye, from a wheel of cheese for twins to the robbers’ gold.',
+      'Короткая комедийная головоломка: вы стоите за сырным прилавком и делите всё на глаз, от круга сыра для близнецов до золота грабителей.'],
+    story: ['I came up with the cutting mechanic and built it: the knife follows your line through the 3D model, and the scales compare each piece with the share the customer is owed. It took three iterations to get from the prototype to the finished game.',
+      'Я придумал и реализовал механику разрезания: нож проходит через 3D-модель по вашей линии, а весы сравнивают каждый кусок с долей, которая положена покупателю. От прототипа до готовой игры прошло три итерации.'],
+    did: [['The first playable prototype', 'Первый играбельный прототип'],
+      ['Balance of the shares, shapes and number of cuts', 'Баланс долей, форм и числа разрезов'],
+      ['The art style: a clay puppet film', 'Визуальный стиль: пластилиновый мультфильм']]
+  },
+  {
     group: 'lead', title: 'Effacement', media: 'effacement', url: 'https://sergeivoronov.itch.io/effacement',
     team: 1, tools: ['Unity 3D', 'Visual Scripting', 'Realtime-CSG'],
     summary: ['A short detective game: a house in the pouring rain, a locked office and the maid who called the police.',
@@ -58,7 +69,7 @@ export const projects = [
     did: [['The delivery loop and mission logic', 'Цикл доставки и логика заданий'], ['Difficulty balance', 'Баланс сложности']]
   },
   {
-    group: 'home', title: 'Cheese-Grater', media: 'cheese', url: 'https://imfawbn.itch.io/cheese-grader',
+    title: 'Cheese-Grater', media: 'cheese', url: 'https://imfawbn.itch.io/cheese-grader',
     team: 4, tools: ['Unity 2D'], event: ['Berlin Mini Jam', 'Berlin Mini Jam'],
     summary: ['A 2D platformer made in a few hours.', '2D-платформер, сделанный за несколько часов.'],
     story: ['I laid out the level and its goal, built the interactions and balanced difficulty and rewards.',
