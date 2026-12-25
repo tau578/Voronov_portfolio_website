@@ -18,6 +18,10 @@ let invite=null,hint=1;
 const AWAY=3;let pause=.4;
 const BREATH=2.4,LIFT=7,glow=new Float32Array(N*N),lift=new Float32Array(N*N);
 
+// Winter (src/snow.js): snow piles up on the blocks, and the character treads a path through it.
+const winter=window.winter,cover=new Float32Array(N*N);
+let flakes=[],zoom=1;
+
 const clamp=v=>Math.max(0,Math.min(1,v)),ease=k=>1-(1-k)**3;
 const same=(cell,i,j)=>!!cell&&cell[0]===i&&cell[1]===j;
 const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
@@ -106,6 +110,32 @@ function drawDemo(){
  x.fillStyle=TEXT;x.strokeStyle='#081315';x.lineWidth=1.4;x.lineJoin='round';x.fill();x.stroke();x.restore();
 }
 
+/* ---------- snow ---------- */
+// Each flake falls onto its own tile. Tiles hidden by a wall get none, or the flakes would land on the wall's face.
+function dropFlake(z){
+ let i,j;do{i=Math.floor(Math.random()*N);j=Math.floor(Math.random()*N)}while(free(i,j)&&hidden(i,j));
+ const a=Math.random()-.5,b=Math.random()-.5;
+ return {...winter.flake(),i,j,dx:(a-b)*TW,dy:(a+b)*TH,z,top:z};
+}
+function stepSnow(dt){
+ if(!winter||time<BUILT)return;
+ for(let n=0;n<N*N;n++)cover[n]=Math.min(1,cover[n]+dt/(12+n*7%9));
+ cover[Math.round(hero.x)*N+Math.round(hero.y)]=0;
+ while(flakes.length<45)flakes.push(dropFlake(Math.random()*200));
+ // Divided by the canvas scale, so the speed on screen matches the page on phones too.
+ flakes=flakes.map(f=>{f.z-=f.speed*dt/zoom;return f.z>0?f:dropFlake(110+Math.random()*90)});
+}
+function drawFlakes(){
+ if(!winter||reduced.matches)return;
+ x.fillStyle=winter.color;
+ for(const f of flakes){
+  const [sx,sy]=screen(f.i,f.j);
+  x.globalAlpha=.85*Math.min(clamp((f.top-f.z)/25),clamp(f.z/6));
+  x.beginPath();x.arc(sx+f.dx+Math.sin(time*winter.swing+f.phase)*Math.min(4,f.z*.1),sy+f.dy-height(f.i,f.j)-f.z,Math.min(1.7,f.r),0,7);x.fill();
+ }
+ x.globalAlpha=1;
+}
+
 /* ---------- drawing ---------- */
 function poly(points,fill){x.beginPath();points.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fillStyle=fill;x.fill()}
 function drawTile(i,j,t){
@@ -116,6 +146,18 @@ function drawTile(i,j,t){
  poly([[sx-TW,sy-h],[sx,sy+TH-h],[sx,sy+TH+9],[sx-TW,sy+9]],wall?'#263540':mix('#18232c',TEAL_DARK,lit*.75));
  poly([[sx+TW,sy-h],[sx,sy+TH-h],[sx,sy+TH+9],[sx+TW,sy+9]],wall?'#1c2932':mix('#131c24',TEAL_DARK,lit*.45));
  poly([[sx,sy-TH-h],[sx+TW,sy-h],[sx,sy+TH-h],[sx-TW,sy-h]],wall?mix('#4f626f',TEAL,w*.2):mix((i+j)%2?'#263742':'#30454f','#2b8a8f',lit*.8));
+ const snow=cover[i*N+j];
+ if(snow>0){
+  // Walls carry a thick cap; the floor keeps a thinner layer that lets the teal hints through.
+  const cap=wall?5*snow:0;
+  if(cap){
+   poly([[sx-TW,sy-h-cap],[sx,sy+TH-h-cap],[sx,sy+TH-h],[sx-TW,sy-h]],'#9fb3bf');
+   poly([[sx+TW,sy-h-cap],[sx,sy+TH-h-cap],[sx,sy+TH-h],[sx+TW,sy-h]],'#8499a6');
+  }
+  x.globalAlpha=k*snow*(wall?.9:.5*(1-lit*.85));
+  poly([[sx,sy-TH-h-cap],[sx+TW,sy-h-cap],[sx,sy+TH-h-cap],[sx-TW,sy-h-cap]],winter.color);
+  x.globalAlpha=k;
+ }
  if(own>.02){x.strokeStyle=`rgba(45,206,204,${own})`;x.lineWidth=1.5;x.stroke()}
  if(same(goal,i,j)){x.strokeStyle=TEAL;x.lineWidth=2;x.beginPath();x.ellipse(sx,sy-h,TW*.5,TH*.5,0,0,7);x.stroke()}
  x.globalAlpha=1;
@@ -145,7 +187,7 @@ function draw(){
   for(let i=0;i<N;i++)if(inside(i,s-i))drawTile(i,s-i,t);
   if(s===row&&t>BUILT-.3)drawHero(t);
  }
- drawDemo();
+ drawFlakes();drawDemo();
 }
 function step(dt){
  time+=dt;
@@ -159,7 +201,7 @@ function step(dt){
   if(!path.length)goal=null;
  }
  if(wave&&time-wave.t>1.5)wave=null;
- stepHint(dt);settle(dt);
+ stepSnow(dt);stepHint(dt);settle(dt);
 }
 function frame(ms){
  step(last===null?0:Math.min(.05,(ms-last)/1000));last=ms;draw();
@@ -170,7 +212,7 @@ const stillHint=()=>({cell:same([hero.x,hero.y],3,6)?[5,3]:[3,6],t:BREATH/2});
 // Runs only while the header is on screen; with reduced motion it is a still picture that redraws on input.
 function sync(){
  cancelAnimationFrame(raf);raf=0;last=null;
- if(reduced.matches){if(goal)[hero.x,hero.y]=goal;path=[];goal=null;demo=null;wave=null;invite=stillHint();draw()}
+ if(reduced.matches){if(winter)cover.fill(1);if(goal)[hero.x,hero.y]=goal;path=[];goal=null;demo=null;wave=null;invite=stillHint();draw()}
  else if(visible)raf=requestAnimationFrame(frame);
 }
 
@@ -191,7 +233,7 @@ canvas.addEventListener('keydown',e=>{
 
 new ResizeObserver(()=>{
  const scale=canvas.clientWidth/W*Math.max(1,devicePixelRatio);if(!scale)return;
- canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);x.setTransform(scale,0,0,scale,0,0);draw();
+ zoom=canvas.clientWidth/W;canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);x.setTransform(scale,0,0,scale,0,0);draw();
 }).observe(canvas);
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
 reduced.addEventListener('change',sync);

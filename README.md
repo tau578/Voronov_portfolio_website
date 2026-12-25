@@ -16,6 +16,7 @@ Open http://127.0.0.1:4173. Re-run the build after editing source files.
 - `src/projects.mjs`: all projects, each text as an `[English, Russian]` pair. `group` decides where a project shows on the home page.
 - `src/devlog.mjs`: the current game: description, screenshots, milestones and devlog entries (EN/RU). Add an entry to the top of `entries` and rebuild. The home page shows the three newest, `/devlog/` shows all.
 - `src/app.js`: RU/EN switch, gameplay clips, trailers and the screenshot viewer.
+- `src/snow.js`: snow behind the panels and in the mini level. On by itself from 1 December to 15 January; the dates are at the top of the file.
 - `src/styles.css`: shared design and responsive layouts.
 - `scripts/build.mjs`: page templates and static generation.
 - `assets/`: media and fonts.
