@@ -71,12 +71,12 @@ const pages={
   body:base=>`${hero()}${now(base)}${work(base)}${selected(base)}${contact(base)}`},
  projects:{dir:'projects/',title:['Projects','Проекты'],
   description:[`All ${projects.length} games and prototypes by Sergei Voronov, technical game designer in Berlin.`,`Все игры и прототипы Сергея Воронова, технического геймдизайнера из Берлина: ${projects.length} проектов.`],
-  body:base=>`<div class="page-head"><h1>${t('Fourteen games and prototypes','Четырнадцать игр и прототипов')}</h1><p>${t('Game jams, university projects and things I made on my own. All of them can be played on itch.io.','Геймджемы, университетские проекты и то, что я делал сам. Во все можно поиграть на itch.io.')}</p></div>${cards(projects,base,'h2')}${contact(base)}`},
+  body:base=>`<div class="page-head"><h1>${t('Fifteen games and prototypes','Пятнадцать игр и прототипов')}</h1><p>${t('Game jams, university projects and things I made on my own. All of them can be played on itch.io.','Геймджемы, университетские проекты и то, что я делал сам. Во все можно поиграть на itch.io.')}</p></div>${cards(projects,base,'h2')}${contact(base)}`},
  devlog:{dir:'devlog/',title:['Devlog: Three Nights in Whitechapel','Девлог: Three Nights in Whitechapel'],
   description:['Screenshots and development notes of Three Nights in Whitechapel, a detective RPG by Sergei Voronov.','Скриншоты и заметки о разработке Three Nights in Whitechapel, детективной RPG Сергея Воронова.'],
   body:base=>`<div class="game"><div class="page-head"><h1>${esc(current.title)}</h1><p>${t(...current.genre)}</p></div><div class="panel">${teaser(base)}${road()}</div><section class="section"><h2>${t('Screenshots','Скриншоты')}</h2><div class="gallery">${current.images.map(i=>shot(i,base)).join('')}</div></section><section class="section"><div class="section-head"><h2>${t('Devlog','Девлог')}</h2><p class="meta">${updated()}</p></div><div class="panel">${log(entries)}</div></section></div>${contact(base)}`}
 };
-if(projects.length!==14)throw Error('The projects page headline says fourteen; update it');
+if(projects.length!==15)throw Error('The projects page headline says fifteen; update it');
 
 const navItems=[['home','Hello','Привет'],['projects','Projects','Проекты'],['devlog','Devlog','Девлог']];
 function page(key){

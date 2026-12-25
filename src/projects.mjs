@@ -3,6 +3,17 @@
 // team: number of people, 1 means solo. did: optional, what else I worked on.
 export const projects = [
   {
+    group: 'lead', title: 'TannenBoom!', media: 'tannenboom', url: 'https://sergeivoronov.itch.io/tannenboom',
+    team: 1, tools: ['Unity 3D'],
+    summary: ['A New Year balancing game, like Jenga with a Christmas tree: every ornament makes it lean, and the twelfth one brings midnight.',
+      'Новогодняя игра на равновесие, как дженга, только с ёлкой: от каждой игрушки её клонит, а двенадцатая приносит полночь. По-русски игра называется «Ёлка, стоять!».'],
+    story: ['I designed the game around one choice: which branch to hang the next ornament on. The bigger the ornament and the longer the branch, the stronger the pull, and every tree grows uneven, so hanging them left and right in turn is not enough.',
+      'Я построил игру на одном решении: на какую ветку повесить следующую игрушку. Чем больше игрушка и длиннее ветка, тем сильнее клонит, а каждая ёлка растёт неровной, поэтому вешать по очереди слева и справа недостаточно.'],
+    did: [['Balance checked with bots that played a thousand trees each', 'Баланс, проверенный ботами: каждый сыграл тысячу ёлок'],
+      ['A short lesson on a small tree before the first game', 'Короткое обучение на маленькой ёлке перед первой игрой'],
+      ['Two rooms that change with the language: a Soviet flat and an American living room', 'Две комнаты, которые меняются вместе с языком: советская квартира и американская гостиная']]
+  },
+  {
     group: 'lead', title: 'Fair Share', media: 'fair-share', url: 'https://sergeivoronov.itch.io/fair-share',
     team: 1, tools: ['Unity 3D'],
     summary: ['A short comedy puzzle: you run a cheese counter and divide everything by eye, from a wheel of cheese for twins to the robbers’ gold.',
@@ -76,7 +87,7 @@ export const projects = [
       'Я собрал уровень и его цель, сделал взаимодействия и настроил сложность и награды.']
   },
   {
-    group: 'home', title: 'Room 2.21', media: 'room', url: 'https://sergeivoronov.itch.io/room-221',
+    title: 'Room 2.21', media: 'room', url: 'https://sergeivoronov.itch.io/room-221',
     team: 1, tools: ['Unity 3D'],
     summary: ['A set of minigames about my university classmates.', 'Сборник мини-игр о моих однокурсниках.'],
     story: ['Each minigame needed its own rules that you understand at once. I designed them, the scoring and rounds, the interface and the difficulty.',
