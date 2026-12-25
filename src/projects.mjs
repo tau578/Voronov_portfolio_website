@@ -7,11 +7,12 @@ export const projects = [
     team: 1, tools: ['Unity 3D'],
     summary: ['A New Year balancing game, like Jenga with a Christmas tree: every ornament makes it lean, and the twelfth one brings midnight.',
       'Новогодняя игра на равновесие, как дженга, только с ёлкой: от каждой игрушки её клонит, а двенадцатая приносит полночь. По-русски игра называется «Ёлка, стоять!».'],
-    story: ['I designed the game around one choice: which branch to hang the next ornament on. The bigger the ornament and the longer the branch, the stronger the pull, and every tree grows uneven, so hanging them left and right in turn is not enough.',
-      'Я построил игру на одном решении: на какую ветку повесить следующую игрушку. Чем больше игрушка и длиннее ветка, тем сильнее клонит, а каждая ёлка растёт неровной, поэтому вешать по очереди слева и справа недостаточно.'],
-    did: [['Balance checked with bots that played a thousand trees each', 'Баланс, проверенный ботами: каждый сыграл тысячу ёлок'],
-      ['A short lesson on a small tree before the first game', 'Короткое обучение на маленькой ёлке перед первой игрой'],
-      ['Two rooms that change with the language: a Soviet flat and an American living room', 'Две комнаты, которые меняются вместе с языком: советская квартира и американская гостиная']]
+    story: ['I designed and implemented the system that balances the tree: the weight of each ornament, the length of the branch and its height decide how far the tree leans, how it swings and when it falls. I also took my own approach to localisation: the English and Russian versions have different assets, not just different text.',
+      'Я разработал и имплементировал систему балансирования ёлки: вес игрушки, длина ветки и её высота решают, как сильно ёлка наклонится, как будет качаться и когда упадёт. И подошёл к локализации по-своему: у английской и русской версий разные ассеты, а не только разный текст.'],
+    did: [['English version: an American living room with its own ornaments and film on the TV', 'Английская версия: американская гостиная, свои игрушки и свой фильм в телевизоре'],
+      ['Russian version: a Soviet flat, also with its own ornaments and film', 'Русская версия: советская квартира, тоже со своими игрушками и фильмом'],
+      ['Balance checked with bots that played a thousand trees each', 'Баланс, проверенный ботами: каждый сыграл тысячу ёлок'],
+      ['A short lesson on a small tree before the first game', 'Короткое обучение на маленькой ёлке перед первой игрой']]
   },
   {
     group: 'lead', title: 'Fair Share', media: 'fair-share', url: 'https://sergeivoronov.itch.io/fair-share',
